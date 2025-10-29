@@ -43,7 +43,11 @@ class _BookHomeScreenState extends State<BookHomeScreen> {
   Future<void> _addBook() async {
     final newBook = await Navigator.push<Map<String, dynamic>>(
       context,
-      MaterialPageRoute(builder: (context) => const AddBookScreen()),
+      MaterialPageRoute(
+        builder: (context) => const AddBookScreen(),
+        fullscreenDialog:
+        true, // ✅ Ensures dialog adjusts automatically when keyboard opens
+      ),
     );
 
     if (newBook != null) {
@@ -68,6 +72,8 @@ class _BookHomeScreenState extends State<BookHomeScreen> {
     );
 
     return Scaffold(
+      resizeToAvoidBottomInset:
+      true, // ✅ Prevents overflow when keyboard appears (fixes yellow warning)
       body: Container(
         decoration: BoxDecoration(gradient: gradient),
         child: selectedBook != null
@@ -77,7 +83,8 @@ class _BookHomeScreenState extends State<BookHomeScreen> {
           image: selectedBook!['image']!,
           pages: getPagesForBook(selectedBook!['title']!),
           language: "English",
-          description: getDescriptionForBook(selectedBook!['title']!),
+          description:
+          getDescriptionForBook(selectedBook!['title']!),
           onBack: onBackFromDetail,
         )
             : IndexedStack(
@@ -146,7 +153,8 @@ class BooksPageContent extends StatelessWidget {
   final Function(Map<String, dynamic>)? onBookTap;
   final List<Map<String, dynamic>> extraBooks;
 
-  const BooksPageContent({super.key, this.onBookTap, this.extraBooks = const []});
+  const BooksPageContent(
+      {super.key, this.onBookTap, this.extraBooks = const []});
 
   @override
   Widget build(BuildContext context) {
@@ -204,7 +212,8 @@ class BooksPageContent extends StatelessWidget {
                 hintStyle: const TextStyle(color: Color(0xFF6B7280)),
                 filled: true,
                 fillColor: Colors.white,
-                prefixIcon: const Icon(Icons.search, color: Color(0xFFE5203A)),
+                prefixIcon:
+                const Icon(Icons.search, color: Color(0xFFE5203A)),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(24),
                   borderSide: BorderSide.none,
@@ -218,7 +227,8 @@ class BooksPageContent extends StatelessWidget {
             // 📚 Book Sections
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                padding:
+                const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -348,9 +358,11 @@ class BooksPageContent extends StatelessWidget {
 
   Widget _buildBookImage(String imagePath) {
     if (imagePath.startsWith('assets/')) {
-      return Image.asset(imagePath, width: 120, height: 170, fit: BoxFit.cover);
+      return Image.asset(imagePath,
+          width: 120, height: 170, fit: BoxFit.cover);
     } else {
-      return Image.file(File(imagePath), width: 120, height: 170, fit: BoxFit.cover);
+      return Image.file(File(imagePath),
+          width: 120, height: 170, fit: BoxFit.cover);
     }
   }
 

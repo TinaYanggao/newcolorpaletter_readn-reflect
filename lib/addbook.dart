@@ -56,74 +56,98 @@ class _AddBookScreenState extends State<AddBookScreen> {
     _languageController.text = language;
     _descriptionController.text = description;
 
-    await showDialog(
+    await showModalBottomSheet(
+      isScrollControlled: true,
       context: context,
+      backgroundColor: Colors.transparent,
       builder: (context) {
-        return AlertDialog(
-          backgroundColor: const Color(0xFFFFDBE8),
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: const Text(
-            "Edit Book Details",
-            style:
-            TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF660F24)),
-          ),
-          content: SingleChildScrollView(
-            child: Column(
-              children: [
-                TextField(
-                    controller: _titleController,
-                    decoration:
-                    const InputDecoration(labelText: "Book Title")),
-                const SizedBox(height: 8),
-                TextField(
-                    controller: _authorController,
-                    decoration: const InputDecoration(labelText: "Author")),
-                const SizedBox(height: 8),
-                TextField(
-                    controller: _pagesController,
-                    keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(labelText: "Pages")),
-                const SizedBox(height: 8),
-                TextField(
-                    controller: _languageController,
-                    decoration: const InputDecoration(labelText: "Language")),
-                const SizedBox(height: 8),
-                TextField(
-                    controller: _descriptionController,
-                    maxLines: 4,
-                    decoration:
-                    const InputDecoration(labelText: "Description")),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child:
-              const Text("Cancel", style: TextStyle(color: Color(0xFFF24455))),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                setState(() {
-                  title = _titleController.text;
-                  author = _authorController.text;
-                  pages = int.tryParse(_pagesController.text) ?? 0;
-                  language = _languageController.text;
-                  description = _descriptionController.text;
-                });
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const BookHomeScreen()),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF660F24)),
-              child: const Text("Save",
-                  style: TextStyle(color: Colors.white, fontSize: 16)),
-            ),
-          ],
+        return DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.8,
+          minChildSize: 0.5,
+          maxChildSize: 0.95,
+          builder: (context, scrollController) {
+            return Container(
+              decoration: const BoxDecoration(
+                color: Color(0xFFFFDBE8),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+              ),
+              padding: EdgeInsets.only(
+                left: 16,
+                right: 16,
+                top: 16,
+                bottom: MediaQuery.of(context).viewInsets.bottom + 16,
+              ),
+              child: ListView(
+                controller: scrollController,
+                children: [
+                  const Text(
+                    "Edit Book Details",
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: Color(0xFF660F24)),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 16),
+                  TextField(
+                      controller: _titleController,
+                      decoration:
+                      const InputDecoration(labelText: "Book Title")),
+                  const SizedBox(height: 8),
+                  TextField(
+                      controller: _authorController,
+                      decoration: const InputDecoration(labelText: "Author")),
+                  const SizedBox(height: 8),
+                  TextField(
+                      controller: _pagesController,
+                      keyboardType: TextInputType.number,
+                      decoration: const InputDecoration(labelText: "Pages")),
+                  const SizedBox(height: 8),
+                  TextField(
+                      controller: _languageController,
+                      decoration: const InputDecoration(labelText: "Language")),
+                  const SizedBox(height: 8),
+                  TextField(
+                      controller: _descriptionController,
+                      maxLines: 4,
+                      decoration:
+                      const InputDecoration(labelText: "Description")),
+                  const SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text("Cancel",
+                            style: TextStyle(color: Color(0xFFF24455))),
+                      ),
+                      const SizedBox(width: 8),
+                      ElevatedButton(
+                        onPressed: () {
+                          setState(() {
+                            title = _titleController.text;
+                            author = _authorController.text;
+                            pages = int.tryParse(_pagesController.text) ?? 0;
+                            language = _languageController.text;
+                            description = _descriptionController.text;
+                          });
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => const BookHomeScreen()),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF660F24)),
+                        child: const Text("Save",
+                            style:
+                            TextStyle(color: Colors.white, fontSize: 16)),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            );
+          },
         );
       },
     );
@@ -133,85 +157,105 @@ class _AddBookScreenState extends State<AddBookScreen> {
     int tempRating = rating;
     TextEditingController reviewController =
     TextEditingController(text: review);
-    await showDialog(
+    await showModalBottomSheet(
+      isScrollControlled: true,
       context: context,
+      backgroundColor: Colors.transparent,
       builder: (context) {
-        return StatefulBuilder(builder: (context, setStateDialog) {
-          return AlertDialog(
-            backgroundColor: const Color(0xFFFFDBE8),
-            shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            title: const Text("Write a Review",
-                style: TextStyle(
-                    fontWeight: FontWeight.bold, color: Color(0xFF660F24))),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(5, (index) {
-                    return IconButton(
-                      icon: Icon(
-                        index < tempRating
-                            ? Icons.star
-                            : Icons.star_border_outlined,
-                        color: const Color(0xFF660F24),
-                      ),
-                      onPressed: () =>
-                          setStateDialog(() => tempRating = index + 1),
-                    );
-                  }),
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: reviewController,
-                  maxLines: 3,
-                  decoration: InputDecoration(
-                    hintText: 'Enter your review...',
-                    filled: true,
-                    fillColor: Colors.white,
-                    border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide.none),
+        return DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.7,
+          minChildSize: 0.5,
+          maxChildSize: 0.95,
+          builder: (context, scrollController) {
+            return Container(
+              decoration: const BoxDecoration(
+                color: Color(0xFFFFDBE8),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+              ),
+              padding: EdgeInsets.only(
+                left: 16,
+                right: 16,
+                top: 16,
+                bottom: MediaQuery.of(context).viewInsets.bottom + 16,
+              ),
+              child: ListView(
+                controller: scrollController,
+                children: [
+                  const Text(
+                    "Write a Review",
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: Color(0xFF660F24)),
+                    textAlign: TextAlign.center,
                   ),
-                ),
-              ],
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child:
-                const Text("Cancel", style: TextStyle(color: Colors.red)),
+                  const SizedBox(height: 12),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: List.generate(5, (index) {
+                      return IconButton(
+                        icon: Icon(
+                          index < tempRating
+                              ? Icons.star
+                              : Icons.star_border_outlined,
+                          color: const Color(0xFF660F24),
+                        ),
+                        onPressed: () =>
+                            setState(() => tempRating = index + 1),
+                      );
+                    }),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: reviewController,
+                    maxLines: 3,
+                    decoration: InputDecoration(
+                      hintText: 'Enter your review...',
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide.none),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text("Cancel",
+                            style: TextStyle(color: Colors.red)),
+                      ),
+                      const SizedBox(width: 8),
+                      ElevatedButton(
+                        onPressed: () {
+                          setState(() {
+                            rating = tempRating;
+                            review = reviewController.text;
+                          });
+                          Navigator.pop(context);
+                        },
+                        style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF660F24)),
+                        child: const Text("Submit",
+                            style:
+                            TextStyle(color: Colors.white, fontSize: 16)),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              ElevatedButton(
-                onPressed: () {
-                  setState(() {
-                    rating = tempRating;
-                    review = reviewController.text;
-                  });
-                  Navigator.pop(context);
-                },
-                style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF660F24)),
-                child: const Text("Submit",
-                    style: TextStyle(color: Colors.white, fontSize: 16)),
-              ),
-            ],
-          );
-        });
+            );
+          },
+        );
       },
     );
   }
 
-  Widget _decorativeLine({double width = 390, double height = 2}) {
-    return Center(
-      child: Column(
-        children: [
-          const SizedBox(height: 12),
-          Container(height: height, width: width, color: Colors.white),
-          const SizedBox(height: 12),
-        ],
-      ),
+  Widget _decorativeLine({double width = double.infinity, double height = 2}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Container(height: height, width: width, color: Colors.white),
     );
   }
 
@@ -263,7 +307,9 @@ class _AddBookScreenState extends State<AddBookScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       body: Container(
+        height: MediaQuery.of(context).size.height,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             colors: [
@@ -278,188 +324,191 @@ class _AddBookScreenState extends State<AddBookScreen> {
           ),
         ),
         child: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // 🔙 Back + Search Bar
-              Padding(
-                padding:
-                const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
-                child: Row(
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.arrow_back, color: Colors.white),
-                      onPressed: () => Navigator.pop(context),
-                    ),
-                    const SizedBox(width: 5),
-                    Expanded(
-                      child: TextField(
-                        decoration: InputDecoration(
-                          hintText: 'Search all books...',
-                          hintStyle:
-                          const TextStyle(color: Colors.white70),
-                          filled: true,
-                          fillColor: Colors.white.withOpacity(0.2),
-                          prefixIcon:
-                          const Icon(Icons.search, color: Colors.white),
-                          contentPadding:
-                          const EdgeInsets.symmetric(vertical: 0),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(24),
-                            borderSide: BorderSide.none,
-                          ),
-                        ),
-                        style: const TextStyle(color: Colors.white),
+          child: SingleChildScrollView(
+            physics: const ClampingScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // 🔙 Back + Search Bar
+                Padding(
+                  padding:
+                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+                  child: Row(
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.arrow_back, color: Colors.white),
+                        onPressed: () => Navigator.pop(context),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-
-              _decorativeLine(),
-
-              // 📕 Book Image + Title + Author
-              Center(
-                child: Column(
-                  children: [
-                    Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(16),
-                          child: ImageFiltered(
-                            imageFilter:
-                            ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                            child: Container(
-                              width: 550,
-                              height: 260,
-                              color: Colors.white.withOpacity(0.1),
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: TextField(
+                          decoration: InputDecoration(
+                            hintText: 'Search all books...',
+                            hintStyle:
+                            const TextStyle(color: Colors.white70),
+                            filled: true,
+                            fillColor: Colors.white.withOpacity(0.2),
+                            prefixIcon:
+                            const Icon(Icons.search, color: Colors.white),
+                            contentPadding:
+                            const EdgeInsets.symmetric(vertical: 0),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(24),
+                              borderSide: BorderSide.none,
                             ),
                           ),
+                          style: const TextStyle(color: Colors.white),
                         ),
-                        _buildPictureFrame(150, 220),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    GestureDetector(
-                      onTap: _showEditDialog,
-                      child: Text(title,
-                          style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white),
-                          textAlign: TextAlign.center),
-                    ),
-                    const SizedBox(height: 4),
-                    GestureDetector(
-                      onTap: _showEditDialog,
-                      child: Text(author,
-                          style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.white70)),
-                    ),
-                  ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
 
-              _decorativeLine(),
+                _decorativeLine(),
 
-              // 📚 Book Info
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 32.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Column(
-                      children: [
-                        const Icon(Icons.menu_book_rounded,
-                            color: Colors.white),
-                        const SizedBox(height: 4),
-                        Text('$pages',
-                            style:
-                            const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                        const Text("Pages",
-                            style: TextStyle(color: Colors.white70)),
-                      ],
-                    ),
-                    Column(
-                      children: [
-                        Row(
-                          children: List.generate(5, (index) {
-                            return Icon(
-                              index < rating
-                                  ? Icons.star
-                                  : Icons.star_border,
-                              size: 18,
-                              color: Colors.white,
-                            );
-                          }),
-                        ),
-                        const SizedBox(height: 4),
-                        const Text("My Rating",
-                            style: TextStyle(color: Colors.white70)),
-                      ],
-                    ),
-                    Column(
-                      children: [
-                        const Icon(Icons.language, color: Colors.white),
-                        const SizedBox(height: 4),
-                        Text(language,
+                // 📕 Book Image + Title + Author
+                Center(
+                  child: Column(
+                    children: [
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(16),
+                            child: ImageFiltered(
+                              imageFilter:
+                              ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                              child: Container(
+                                width: 550,
+                                height: 260,
+                                color: Colors.white.withOpacity(0.1),
+                              ),
+                            ),
+                          ),
+                          _buildPictureFrame(150, 220),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      GestureDetector(
+                        onTap: _showEditDialog,
+                        child: Text(title,
                             style: const TextStyle(
-                                color: Colors.white, fontWeight: FontWeight.bold)),
-                        const Text("Language",
-                            style: TextStyle(color: Colors.white70)),
-                      ],
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white),
+                            textAlign: TextAlign.center),
+                      ),
+                      const SizedBox(height: 4),
+                      GestureDetector(
+                        onTap: _showEditDialog,
+                        child: Text(author,
+                            style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.white70)),
+                      ),
+                    ],
+                  ),
+                ),
+
+                _decorativeLine(),
+
+                // 📚 Book Info
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 32.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      Column(
+                        children: [
+                          const Icon(Icons.menu_book_rounded,
+                              color: Colors.white),
+                          const SizedBox(height: 4),
+                          Text('$pages',
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold)),
+                          const Text("Pages",
+                              style: TextStyle(color: Colors.white70)),
+                        ],
+                      ),
+                      Column(
+                        children: [
+                          Row(
+                            children: List.generate(5, (index) {
+                              return Icon(
+                                index < rating
+                                    ? Icons.star
+                                    : Icons.star_border,
+                                size: 18,
+                                color: Colors.white,
+                              );
+                            }),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text("My Rating",
+                              style: TextStyle(color: Colors.white70)),
+                        ],
+                      ),
+                      Column(
+                        children: [
+                          const Icon(Icons.language, color: Colors.white),
+                          const SizedBox(height: 4),
+                          Text(language,
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold)),
+                          const Text("Language",
+                              style: TextStyle(color: Colors.white70)),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+
+                _decorativeLine(),
+
+                // 📝 Review Button
+                Center(
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF660F24),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 12),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(24)),
                     ),
-                  ],
-                ),
-              ),
-
-              _decorativeLine(),
-
-              // 📝 Review Button
-              Center(
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF660F24),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 24, vertical: 12),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(24)),
-                  ),
-                  onPressed: _showReviewDialog,
-                  child: Text(
-                    rating > 0 ? "Review ($rating★)" : "Write a Review",
-                    style: const TextStyle(color: Colors.white),
+                    onPressed: _showReviewDialog,
+                    child: Text(
+                      rating > 0 ? "Review ($rating★)" : "Write a Review",
+                      style: const TextStyle(color: Colors.white),
+                    ),
                   ),
                 ),
-              ),
 
-              _decorativeLine(),
+                _decorativeLine(),
 
-              const Center(
-                child: Text("Book Description",
-                    style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white)),
-              ),
-
-              Center(
-                child: Column(
-                  children: [
-                    const SizedBox(height: 12),
-                    Container(
-                        height: 4, width: 180, color: Colors.white),
-                    const SizedBox(height: 8),
-                  ],
+                const Center(
+                  child: Text("Book Description",
+                      style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white)),
                 ),
-              ),
 
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                Center(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 12),
+                      Container(height: 4, width: 180, color: Colors.white),
+                      const SizedBox(height: 8),
+                    ],
+                  ),
+                ),
+
+                Padding(
+                  padding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   child: Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
@@ -468,13 +517,11 @@ class _AddBookScreenState extends State<AddBookScreen> {
                     ),
                     child: Text(description,
                         style: const TextStyle(
-                            fontSize: 14,
-                            color: Colors.white,
-                            height: 1.5)),
+                            fontSize: 14, color: Colors.white, height: 1.5)),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
