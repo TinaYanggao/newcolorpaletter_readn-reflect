@@ -45,8 +45,7 @@ class _BookHomeScreenState extends State<BookHomeScreen> {
       context,
       MaterialPageRoute(
         builder: (context) => const AddBookScreen(),
-        fullscreenDialog:
-        true, // ✅ Ensures dialog adjusts automatically when keyboard opens
+        fullscreenDialog: true,
       ),
     );
 
@@ -59,7 +58,6 @@ class _BookHomeScreenState extends State<BookHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // 🌈 Gradient background (same palette as other screens)
     final Gradient gradient = const LinearGradient(
       colors: [
         Color(0xFFFF94B2),
@@ -72,8 +70,7 @@ class _BookHomeScreenState extends State<BookHomeScreen> {
     );
 
     return Scaffold(
-      resizeToAvoidBottomInset:
-      true, // ✅ Prevents overflow when keyboard appears (fixes yellow warning)
+      resizeToAvoidBottomInset: true,
       body: Container(
         decoration: BoxDecoration(gradient: gradient),
         child: selectedBook != null
@@ -83,8 +80,7 @@ class _BookHomeScreenState extends State<BookHomeScreen> {
           image: selectedBook!['image']!,
           pages: getPagesForBook(selectedBook!['title']!),
           language: "English",
-          description:
-          getDescriptionForBook(selectedBook!['title']!),
+          description: getDescriptionForBook(selectedBook!['title']!),
           onBack: onBackFromDetail,
         )
             : IndexedStack(
@@ -100,8 +96,6 @@ class _BookHomeScreenState extends State<BookHomeScreen> {
           }).toList(),
         ),
       ),
-
-      // ✅ Updated Bottom Nav Colors
       bottomNavigationBar: selectedBook == null
           ? BottomNavigationBar(
         currentIndex: selectIndex,
@@ -135,8 +129,6 @@ class _BookHomeScreenState extends State<BookHomeScreen> {
         ],
       )
           : null,
-
-      // 🟢 Add Book Floating Button
       floatingActionButton: (selectedBook == null && selectIndex == 0)
           ? FloatingActionButton(
         onPressed: _addBook,
@@ -148,13 +140,11 @@ class _BookHomeScreenState extends State<BookHomeScreen> {
   }
 }
 
-// ✅ Updated BooksPageContent (new logo + gradient color alignment)
 class BooksPageContent extends StatelessWidget {
   final Function(Map<String, dynamic>)? onBookTap;
   final List<Map<String, dynamic>> extraBooks;
 
-  const BooksPageContent(
-      {super.key, this.onBookTap, this.extraBooks = const []});
+  const BooksPageContent({super.key, this.onBookTap, this.extraBooks = const []});
 
   @override
   Widget build(BuildContext context) {
@@ -164,7 +154,6 @@ class BooksPageContent extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // 🌟 Updated Logo Section
             Row(
               children: [
                 Container(
@@ -181,11 +170,8 @@ class BooksPageContent extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: const Icon(
-                    Icons.menu_book_rounded,
-                    size: 32,
-                    color: Colors.white,
-                  ),
+                  child: const Icon(Icons.menu_book_rounded,
+                      size: 32, color: Colors.white),
                 ),
                 const SizedBox(width: 12),
                 const Text(
@@ -200,20 +186,16 @@ class BooksPageContent extends StatelessWidget {
                 ),
               ],
             ),
-
             const SizedBox(height: 12),
             Container(height: 2, width: double.infinity, color: Colors.white),
             const SizedBox(height: 16),
-
-            // 🔍 Search Bar
             TextField(
               decoration: InputDecoration(
                 hintText: 'Search all books...',
                 hintStyle: const TextStyle(color: Color(0xFF6B7280)),
                 filled: true,
                 fillColor: Colors.white,
-                prefixIcon:
-                const Icon(Icons.search, color: Color(0xFFE5203A)),
+                prefixIcon: const Icon(Icons.search, color: Color(0xFFE5203A)),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(24),
                   borderSide: BorderSide.none,
@@ -224,57 +206,30 @@ class BooksPageContent extends StatelessWidget {
             Container(height: 2, width: double.infinity, color: Colors.white),
             const SizedBox(height: 8),
 
-            // 📚 Book Sections
             Expanded(
               child: SingleChildScrollView(
-                padding:
-                const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     buildCategorySection('Romance', [
-                      {
-                        'image': 'assets/Books/LukovL.png',
-                        'title': 'From Lukov With Love'
-                      },
-                      {
-                        'image': 'assets/Books/eleanornpark.png',
-                        'title': 'Eleanor & Park'
-                      },
-                      {
-                        'image': 'assets/Books/prideandprejudice.png',
-                        'title': 'Pride and Prejudice'
-                      },
+                      {'image': 'assets/Books/LukovL.png', 'title': 'From Lukov With Love'},
+                      {'image': 'assets/Books/eleanornpark.png', 'title': 'Eleanor & Park'},
+                      {'image': 'assets/Books/prideandprejudice.png', 'title': 'Pride and Prejudice'},
                     ]),
                     separatorLine(),
                     buildCategorySection('Fantasy', [
-                      {
-                        'image': 'assets/Books/gildedwolves.png',
-                        'title': 'The Gilded Wolves'
-                      },
+                      {'image': 'assets/Books/gildedwolves.png', 'title': 'The Gilded Wolves'},
                       {'image': 'assets/Books/jadecity.png', 'title': 'Jade City'},
-                      {
-                        'image': 'assets/Books/achilles.png',
-                        'title': 'The Song of Achilles'
-                      },
+                      {'image': 'assets/Books/achilles.png', 'title': 'The Song of Achilles'},
                     ]),
                     separatorLine(),
                     buildCategorySection('Mystery', [
-                      {
-                        'image': 'assets/Books/silentpatient.png',
-                        'title': 'The Silent Patient'
-                      },
-                      {
-                        'image': 'assets/Books/thursdaymurder.png',
-                        'title': 'The Thursday Murder Club'
-                      },
-                      {
-                        'image': 'assets/Books/openeyes.png',
-                        'title': 'Don’t Open Your Eyes'
-                      },
+                      {'image': 'assets/Books/silentpatient.png', 'title': 'The Silent Patient'},
+                      {'image': 'assets/Books/thursdaymurder.png', 'title': 'The Thursday Murder Club'},
+                      {'image': 'assets/Books/openeyes.png', 'title': 'Don’t Open Your Eyes'},
                     ]),
                     separatorLine(),
-
                     if (extraBooks.isNotEmpty) ...[
                       buildCategorySection('My Books', extraBooks),
                       const SizedBox(height: 16),
@@ -326,22 +281,26 @@ class BooksPageContent extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: _buildBookImage(book['image']!),
-                      ),
+                      _buildBookImage(book['image']),
                       const SizedBox(height: 8),
                       SizedBox(
                         width: 120,
                         child: Text(
-                          book['title']!,
+                          book['title'] ?? 'Untitled',
                           textAlign: TextAlign.center,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w500,
+                            fontWeight: FontWeight.w600,
                             color: Colors.white,
+                            shadows: [
+                              Shadow(
+                                blurRadius: 3,
+                                color: Colors.black54,
+                                offset: Offset(1, 1),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -356,14 +315,47 @@ class BooksPageContent extends StatelessWidget {
     );
   }
 
-  Widget _buildBookImage(String imagePath) {
-    if (imagePath.startsWith('assets/')) {
-      return Image.asset(imagePath,
-          width: 120, height: 170, fit: BoxFit.cover);
-    } else {
-      return Image.file(File(imagePath),
-          width: 120, height: 170, fit: BoxFit.cover);
+  Widget _buildBookImage(String? imagePath) {
+    if (imagePath == null || imagePath.isEmpty) {
+      return Container(
+        width: 120,
+        height: 170,
+        decoration: BoxDecoration(
+          color: Colors.grey[800],
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: const Icon(Icons.broken_image, color: Colors.white),
+      );
     }
+
+    return Container(
+      width: 120,
+      height: 170,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.25),
+            blurRadius: 6,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      clipBehavior: Clip.hardEdge,
+      child: imagePath.startsWith('assets/')
+          ? Image.asset(imagePath, fit: BoxFit.cover)
+          : Image.file(
+        File(imagePath),
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) {
+          return Container(
+            color: Colors.grey[900],
+            child: const Icon(Icons.broken_image,
+                color: Colors.white, size: 50),
+          );
+        },
+      ),
+    );
   }
 
   Widget separatorLine() {
@@ -378,7 +370,7 @@ class BooksPageContent extends StatelessWidget {
   }
 }
 
-// 🧠 Helper functions for book data
+// 🧠 Helper functions
 String getAuthorForBook(String title) {
   switch (title) {
     case 'Pride and Prejudice':

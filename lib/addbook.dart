@@ -130,11 +130,21 @@ class _AddBookScreenState extends State<AddBookScreen> {
                             language = _languageController.text;
                             description = _descriptionController.text;
                           });
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => const BookHomeScreen()),
-                          );
+
+                          // ✅ Instead of pushing new screen, send data back
+                          Navigator.pop(context);
+
+                          // ✅ Pop AddBookScreen with book data
+                          Navigator.pop(context, {
+                            'title': title,
+                            'author': author,
+                            'pages': pages,
+                            'language': language,
+                            'description': description,
+                            'rating': rating,
+                            'review': review,
+                            'imagePath': _pickedImagePath,
+                          });
                         },
                         style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFF660F24)),
@@ -293,8 +303,8 @@ class _AddBookScreenState extends State<AddBookScreen> {
                 ),
                 child: const Padding(
                   padding: EdgeInsets.all(6),
-                  child:
-                  Icon(Icons.add, color: Colors.white, size: 24),
+                  child: Icon(Icons.add,
+                      color: Colors.white, size: 24),
                 ),
               ),
             ),
